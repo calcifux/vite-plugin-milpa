@@ -1,6 +1,6 @@
 {
     "name": "vite-plugin-milpa",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "El toolkit frontend del framework milpa (FastAPI + Jinja), estilo laravel-vite-plugin: hot-file para HMR, manifest para el helper vite() de Jinja, multi-app (surcos/), PWA opcional con Serwist, ASSET_URL para deploy bajo sub-ruta/CDN — y file-based routing para react-router 7 vía `vite-plugin-milpa/router`.",
     "type": "module",
     "main": "index.js",
