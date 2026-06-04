@@ -33,7 +33,9 @@ export default defineConfig({
 
 1. **`base` + `build.manifest` + entry** — lo que el helper `vite()` de milpa necesita para
    emitir `<link>`/`<script>` hasheados en prod. La base se deriva de la carpeta:
-   `surcos/<app>` → `/vite/<app>/`.
+   `surcos/<app>` → `/vite/<app>/`. Los chunks salen con NOMBRE legible derivado de la ruta
+   del módulo (`modules/tienda/pages/productos/[id].jsx` → `tienda-productos-id-<hash>.js`)
+   — sin esto, el file-routing produce puros `index-<hash>.js` indistinguibles.
 2. **Build a `public/<app>` del proyecto** (estilo `mix.js` → `public/` de Laravel): milpa
    monta `public/` completo y un solo mount sirve a todas las apps.
 3. **Hot-file (modelo Laravel)** — `npm run dev` escribe `./hot` con la URL real del dev

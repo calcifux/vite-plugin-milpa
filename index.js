@@ -61,6 +61,26 @@ function resolveBase(options, root) {
     return url.endsWith('/') ? url : `${url}/`;
 }
 
+// Nombre LEGIBLE para cada chunk, derivado de la ruta del módulo que lo origina
+// (su facade): con file-routing casi todas las páginas se llaman index.jsx y
+// Rollup nombra por basename → un desfile de "index-<hash>.js" indistinguibles.
+// pages/acerca.jsx → acerca · modules/tienda/pages/productos/[id].jsx →
+// tienda-productos-id · _layout → tienda-layout. Los segmentos ruido
+// (src/modules/pages) se omiten; chunks sin facade (compartidos/vendor) caen
+// al default [name] de Rollup.
+function chunkName(facadeModuleId) {
+    if (!facadeModuleId) return null;
+    const match = facadeModuleId.split('?')[0].match(/\/src\/(.+)\.(jsx|tsx|js|ts)$/);
+    if (!match) return null;
+    const name = match[1]
+        .split('/')
+        .filter((segment) => segment !== 'modules' && segment !== 'pages')
+        .map((segment) => segment.replace(/^\[(.+)\]$/, '$1').replace(/^_/, ''))
+        .filter(Boolean)
+        .join('-');
+    return name || null;
+}
+
 function configPlugin(options) {
     return {
         name: 'milpa:config',
@@ -72,7 +92,15 @@ function configPlugin(options) {
                 base: command === 'build' ? resolveBase(options, config.root) : '/',
                 build: {
                     manifest: true,
-                    rollupOptions: {input: options.entry},
+                    rollupOptions: {
+                        input: options.entry,
+                        output: {
+                            chunkFileNames(chunkInfo) {
+                                const name = chunkName(chunkInfo.facadeModuleId);
+                                return name ? `assets/${name}-[hash].js` : 'assets/[name]-[hash].js';
+                            },
+                        },
+                    },
                     // El build cae en public/<app> del PROYECTO (como mix.js a
                     // public/ en Laravel). emptyOutDir explícito: Vite no limpia
                     // solo los outDir fuera del root del frontend.
