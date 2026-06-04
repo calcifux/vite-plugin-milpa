@@ -1,0 +1,67 @@
+{
+    "name": "vite-plugin-milpa",
+    "version": "0.1.0",
+    "description": "El toolkit frontend del framework milpa (FastAPI + Jinja), estilo laravel-vite-plugin: hot-file para HMR, manifest para el helper vite() de Jinja, multi-app (surcos/), PWA opcional con Serwist, ASSET_URL para deploy bajo sub-ruta/CDN — y file-based routing para react-router 7 vía `vite-plugin-milpa/router`.",
+    "type": "module",
+    "main": "index.js",
+    "types": "./index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./router": {
+            "types": "./router.d.ts",
+            "default": "./router.js"
+        }
+    },
+    "files": [
+        "index.js",
+        "index.d.ts",
+        "router.js",
+        "router.d.ts"
+    ],
+    "keywords": [
+        "vite-plugin",
+        "vite",
+        "milpa",
+        "fastapi",
+        "jinja",
+        "laravel-vite",
+        "backend-integration",
+        "pwa",
+        "serwist",
+        "microfrontends",
+        "file-based-routing",
+        "react-router"
+    ],
+    "author": "Calcifux (Carlos Guillermo Reyes Ramiro)",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/calcifux/vite-plugin-milpa.git"
+    },
+    "homepage": "https://github.com/calcifux/vite-plugin-milpa#readme",
+    "bugs": {
+        "url": "https://github.com/calcifux/vite-plugin-milpa/issues"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "peerDependencies": {
+        "react": ">=18",
+        "react-router": ">=7",
+        "vite": ">=5"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        },
+        "react-router": {
+            "optional": true
+        }
+    },
+    "dependencies": {
+        "@serwist/vite": "^9.5.11"
+    }
+}

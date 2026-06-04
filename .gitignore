@@ -1,0 +1,7 @@
+# Deps y artefactos
+node_modules/
+*.tgz
+
+# SO/editor
+.DS_Store
+.idea/
