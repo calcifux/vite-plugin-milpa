@@ -48,6 +48,9 @@
     "engines": {
         "node": ">=18"
     },
+    "volta": {
+        "node": "22.22.2"
+    },
     "peerDependencies": {
         "react": ">=18",
         "react-router": ">=7",
